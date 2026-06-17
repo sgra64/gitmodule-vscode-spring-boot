@@ -4,25 +4,27 @@
     // database connections
     "sqltools.connections": [ {
         "name": "Local MySQL Server (TEST_DB)",
-        "driver": "MySQL",
-        "server": "localhost",
-        "port": 3306,
+        "database": "TEST_DB",
         "username": "root",
         "password": "",
-        "database": "TEST_DB",
+        "server": "localhost",
+        "port": 3306,
+        "driver": "MySQL",
         "mysqlOptions": {
-            "authProtocol": "default"
+            "authProtocol": "default",
+            "charset": "utf8mb4_general_ci"
         }
     }, {
         "name": "Local MySQL Server (FREERIDER_DB)",
-        "driver": "MySQL",
-        "server": "localhost",
-        "port": 3306,
         "database": "FREERIDER_DB",
         "username": "freerider",
         "password": "free.ride",
+        "server": "localhost",
+        "port": 3306,
+        "driver": "MySQL",
         "mysqlOptions": {
-            "authProtocol": "default"
+            "authProtocol": "default",
+            "charset": "utf8mb4_general_ci"
         }
     }, ],
     // show query results in same output window
@@ -38,7 +40,10 @@
     "code-runner.saveAllFilesBeforeRun": true,
     "code-runner.runInTerminal": true,  // avoid UTF-8 problem in OUTPUT console on Windows
     "code-runner.executorMap": {
-        "java": "bash .vscode/launch-coderunner.sh",
+        // "java": "bash .vscode/launch-coderunner.sh",
+        // '.env/env.sh' defines a 'run' function that creates files 'target/.classpath' and
+        // 'target/.mainclass' and runs the code with: 'java -cp @target/.classpath @target/.mainclass'
+        "java": "[ -f .env/env.sh ] && source .env/env.sh && run || echo no file \".env/env.sh\"",
         "vmArgs": "-Dfile.encoding=UTF-8"
     },
 
@@ -82,7 +87,7 @@
         "Ubuntu (WSL)": null
     },
     "terminal.integrated.hideOnStartup": "always",
-    "java.compile.nullAnalysis.mode": "disabled" // prevent terminal show-up on startup
+    "java.compile.nullAnalysis.mode": "disabled" // prevent quesition pop-up at startup
 }
 // 
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

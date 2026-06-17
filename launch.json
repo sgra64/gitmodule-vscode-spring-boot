@@ -7,33 +7,11 @@
     "configurations": [
         {
             "type": "java",
-            "name": "mycompany.app",
+            "name": "FreeriderApplication",
             "request": "launch",
-            "mainClass": "com.mycompany.app.App",
-            "console": "integratedTerminal"
-        },
-        {
-            "type": "java",
-            "name": "de.factorizer",
-            "request": "launch",
-            "mainClass": "de.factorizer.App",
-            "args": [
-                "3",
-                "27",
-                "1092",
-                "65536",
-                "10952347",
-                "100000039"
-            ],
+            "mainClass": "de.bht_berlin.freerider.FreeriderApplication",
+            "args": [ ],
             "console": "integratedTerminal",
-            "vmArgs": ""
-        },
-        {
-            "type": "java",
-            "name": "mvn-jdbc",
-            "request": "launch",
-            "mainClass": "mvn.jdbc.application.Application",
-            "projectName": "mvn-jdbc",
             "vmArgs": ""
         }
     ]
