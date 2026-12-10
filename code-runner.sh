@@ -27,7 +27,7 @@ function compile() {
     SRC=($(find src/main/java -name '*.java' -not -name '*temp*.java'))
     echo "compiling ${#SRC[@]} source files... "
     javac -cp $CLASSPATH -encoding UTF-8 $(find src/main/java -name '*.java') -d target/classes
-    cp src/main/resources/application.* target/classes
+    cp src/main/resources/application.* target/classes 2>/dev/null
 }
 
 function run() {
